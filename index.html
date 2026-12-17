@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks e Quests PXG</title>
+<meta name="claude:search" content="Guia de fã para PokeXGames com três abas: busca por pokémon com sugestões, lista de tasks e lista de quests. Ao escolher um pokémon, mostra em cartões as tasks e quests que pedem para matar, capturar ou pegar loot dele, com NPC, coordenada e XP. Visual escuro e moderno, com listas de pokémon que abrem e fecham, dados tirados da wiki do jogo.">
+<meta name="description" content="Busque um pokémon e veja todas as tasks e quests do PokeXGames que pedem por ele.">
+<meta name="theme-color" content="#0d0e12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#buscar" aria-label="Início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 16h9m10 0h9" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4.2 13A12 12 0 0 1 27.8 13H21a5 5 0 0 0-10 0z" fill="var(--accent)"/></svg>
+      <span>Tasks <em>&amp;</em> Quests</span>
+    </a>
+    <nav class="seg" role="tablist" aria-label="Seções">
+      <a role="tab" id="tab-buscar" href="#buscar" aria-selected="true">Buscar</a>
+      <a role="tab" id="tab-tasks" href="#tasks" aria-selected="false">Tasks <b id="n-tasks"></b></a>
+      <a role="tab" id="tab-quests" href="#quests" aria-selected="false">Quests <b id="n-quests"></b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="v-buscar" role="tabpanel" aria-labelledby="tab-buscar">
+    <div class="hero" id="hero">
+      <p class="kicker">PokeXGames · guia de caçada</p>
+      <h1>Que pokémon você vai caçar?</h1>
+      <p class="lede">Veja todas as quests e tasks que o mesmo abate adianta, e aceite tudo antes de sair.</p>
+      <div class="combo">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <label for="poke" class="sr">Nome do pokémon</label>
+        <input id="poke" type="text" placeholder="Sceptile, Zangoose, Kecleon…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" spellcheck="false">
+        <kbd aria-hidden="true">↵</kbd>
+        <ul id="sug" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div id="popwrap">
+      <h2 class="label">Os que mais rendem missões</h2>
+      <div class="tiles" id="pop"></div>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <section id="v-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+    <div class="head">
+      <h1>Tasks</h1>
+      <p class="lede">Todos os NPCs com o que pedem e quanto pagam.</p>
+    </div>
+    <div class="toolbar">
+      <div class="field">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="tq" type="search" placeholder="NPC, cidade ou pokémon" aria-label="Buscar tasks">
+      </div>
+      <select id="tsort" aria-label="Ordenar">
+        <option value="xp">Mais XP</option>
+        <option value="name">Nome do NPC</option>
+        <option value="lv">Nível exigido</option>
+      </select>
+      <label class="switch"><input id="txp" type="checkbox" checked><span></span>Só com XP</label>
+    </div>
+    <div class="chips" id="treg" role="group" aria-label="Região"></div>
+    <p class="count" id="tcount"></p>
+    <div class="grid" id="tgrid"></div>
+    <button class="more-btn" id="tmore" hidden>Mostrar mais</button>
+  </section>
+
+  <section id="v-quests" role="tabpanel" aria-labelledby="tab-quests" hidden>
+    <div class="head">
+      <h1>Quests</h1>
+      <p class="lede">Recompensa de cada uma e o link para o passo a passo na wiki.</p>
+    </div>
+    <div class="toolbar">
+      <div class="field">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="qq" type="search" placeholder="Nome da quest ou pokémon" aria-label="Buscar quests">
+      </div>
+      <select id="qsort" aria-label="Ordenar">
+        <option value="lv">Nível exigido</option>
+        <option value="name">Nome</option>
+      </select>
+    </div>
+    <div class="chips" id="qreg" role="group" aria-label="Região"></div>
+    <p class="count" id="qcount"></p>
+    <div class="grid" id="qgrid"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Projeto de fã, sem ligação oficial com o jogo. Dados da <a href="https://wiki.pokexgames.com/Tasks" target="_blank" rel="noopener">wiki do PokeXGames</a> · <span id="src"></span>.</p>
+  <p>A busca por pokémon cobre todas as tasks e as quests com caçada de Kanto e Orre. Para as outras quests, use o link da wiki.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
